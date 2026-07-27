@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Content Generation Pipeline
 
 An automated pipeline for generating high-quality content using AI (OpenAI API) with built-in quality evaluation, cost tracking, and structured output management.
@@ -130,3 +131,6 @@ python -m pytest test/ -v
 
 Contributions are welcome! Please feel free to submit a Pull Request.
 
+=======
+# Content-gen-pipeline
+>>>>>>> c51e9c5e2dde9eaff3a480b04675967d637c6d0e
