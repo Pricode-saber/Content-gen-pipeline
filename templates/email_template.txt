@@ -1,0 +1,18 @@
+Subject: {subject_line}
+
+Dear {recipient_name},
+
+{greeting}
+
+{body_paragraph_1}
+
+{body_paragraph_2}
+
+{call_to_action}
+
+Best regards,
+{sender_name}
+{sender_title}
+{company_name}
+{contact_information}
+

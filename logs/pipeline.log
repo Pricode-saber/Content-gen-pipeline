@@ -1,0 +1,168 @@
+2026-07-24 15:26:19 | INFO     | cost_tracker | Cost tracker initialized ($0.000030/token)
+2026-07-24 15:26:37 | INFO     | pipeline | Pipeline initialized with provider: gemini
+2026-07-24 15:26:37 | INFO     | pipeline | Starting pipeline for: type=email, topic='write me an email for office leave
+', lang=en
+2026-07-24 15:26:37 | INFO     | pipeline | Generating email content for topic: 'write me an email for office leave
+' using gemini
+2026-07-24 15:26:38 | WARNING  | utils.helper | Attempt 1/3 failed: Error calling model 'gemini-pro' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}. Retrying in 5s...
+2026-07-24 15:26:43 | INFO     | pipeline | Generating email content for topic: 'write me an email for office leave
+' using gemini
+2026-07-24 15:26:43 | WARNING  | utils.helper | Attempt 2/3 failed: Error calling model 'gemini-pro' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}. Retrying in 10.0s...
+2026-07-24 15:26:53 | INFO     | pipeline | Generating email content for topic: 'write me an email for office leave
+' using gemini
+2026-07-24 15:26:54 | ERROR    | utils.helper | All 3 attempts failed. Last error: Error calling model 'gemini-pro' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}
+2026-07-24 15:26:54 | ERROR    | __main__ | Pipeline execution failed: Error calling model 'gemini-pro' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}
+Traceback (most recent call last):
+  File "C:\Users\HP\OneDrive\Desktop\Content gen Pipeline\venv\Lib\site-packages\langchain_google_genai\chat_models.py", line 3379, in _generate
+    response: GenerateContentResponse = self.client.models.generate_content(
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\Content gen Pipeline\venv\Lib\site-packages\google\genai\models.py", line 6641, in generate_content
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\Content gen Pipeline\venv\Lib\site-packages\google\genai\models.py", line 5067, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\Content gen Pipeline\venv\Lib\site-packages\google\genai\_api_client.py", line 1700, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\Content gen Pipeline\venv\Lib\site-packages\google\genai\_api_client.py", line 1485, in _request
+    return retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\Content gen Pipeline\venv\Lib\site-packages\tenacity\__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\Content gen Pipeline\venv\Lib\site-packages\tenacity\__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\Content gen Pipeline\venv\Lib\site-packages\tenacity\__init__.py", line 393, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\HP\OneDrive\Desktop\Content gen Pipeline\venv\Lib\site-packages\tenacity\__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\Content gen Pipeline\venv\Lib\site-packages\google\genai\_api_client.py", line 1464, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "C:\Users\HP\OneDrive\Desktop\Content gen Pipeline\venv\Lib\site-packages\google\genai\errors.py", line 155, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "C:\Users\HP\OneDrive\Desktop\Content gen Pipeline\venv\Lib\site-packages\google\genai\errors.py", line 184, in raise_error
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\OneDrive\Desktop\Content gen Pipeline\app.py", line 151, in main
+    result = pipeline.run(
+             ^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\Content gen Pipeline\pipeline.py", line 162, in run
+    content = self.generate_content(topic, content_type, language)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\Content gen Pipeline\utils\helper.py", line 139, in wrapper
+    raise last_exception
+  File "C:\Users\HP\OneDrive\Desktop\Content gen Pipeline\utils\helper.py", line 124, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\Content gen Pipeline\pipeline.py", line 108, in generate_content
+    response = self.llm.invoke(messages)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\Content gen Pipeline\venv\Lib\site-packages\langchain_google_genai\chat_models.py", line 2791, in invoke
+    return super().invoke(input, config, stop=stop, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\Content gen Pipeline\venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 476, in invoke
+    self.generate_prompt(
+  File "C:\Users\HP\OneDrive\Desktop\Content gen Pipeline\venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1849, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\Content gen Pipeline\venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1656, in generate
+    self._generate_with_cache(
+  File "C:\Users\HP\OneDrive\Desktop\Content gen Pipeline\venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1994, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\Content gen Pipeline\venv\Lib\site-packages\langchain_google_genai\chat_models.py", line 3383, in _generate
+    _handle_client_error(e, request)
+  File "C:\Users\HP\OneDrive\Desktop\Content gen Pipeline\venv\Lib\site-packages\langchain_google_genai\chat_models.py", line 177, in _handle_client_error
+    raise ChatGoogleGenerativeAIError(msg) from e
+langchain_google_genai.chat_models.ChatGoogleGenerativeAIError: Error calling model 'gemini-pro' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}
+2026-07-24 19:09:31 | INFO     | cost_tracker | Cost tracker initialized ($0.000030/token)
+2026-07-24 19:09:31 | INFO     | pipeline | ContentPipeline initialized
+2026-07-24 19:11:15 | INFO     | cost_tracker | Cost tracker initialized ($0.000030/token)
+2026-07-24 19:11:15 | INFO     | pipeline | ContentPipeline initialized
+2026-07-24 19:11:29 | INFO     | pipeline | Starting pipeline: topic='The future of all', type='blog', tone='professional', length=500
+2026-07-24 19:11:29 | INFO     | pipeline | Step 1: Generating outline...
+2026-07-24 19:12:20 | INFO     | pipeline | Starting pipeline: topic='The future of all', type='blog', tone='professional', length=500
+2026-07-24 19:12:20 | INFO     | pipeline | Step 1: Generating outline...
+2026-07-24 19:13:53 | INFO     | cost_tracker | Cost tracker initialized ($0.000030/token)
+2026-07-24 19:13:53 | INFO     | pipeline | ContentPipeline initialized
+2026-07-24 19:14:03 | INFO     | pipeline | Starting pipeline: topic='The future of all', type='blog', tone='professional', length=500
+2026-07-24 19:14:03 | INFO     | pipeline | Step 1: Generating outline...
+2026-07-24 19:15:43 | INFO     | pipeline | ContentPipeline initialized
+2026-07-24 19:17:56 | INFO     | cost_tracker | Cost tracker initialized ($0.000030/token)
+2026-07-24 19:17:56 | INFO     | pipeline | ContentPipeline initialized
+2026-07-24 19:18:08 | INFO     | pipeline | Starting pipeline: topic='tHE FUTURE OF ALL', type='blog', tone='professional', length=500
+2026-07-24 19:18:08 | INFO     | pipeline | Step 1: Generating outline...
+2026-07-24 19:20:35 | INFO     | cost_tracker | Cost tracker initialized ($0.000030/token)
+2026-07-24 19:20:35 | INFO     | pipeline | ContentPipeline initialized
+2026-07-25 02:00:52 | INFO     | cost_tracker | Cost tracker initialized ($0.000030/token)
+2026-07-25 02:00:53 | INFO     | pipeline | ContentPipeline initialized
+2026-07-25 02:00:55 | INFO     | cost_tracker | Cost tracker initialized ($0.000030/token)
+2026-07-25 02:00:55 | INFO     | pipeline | ContentPipeline initialized
+2026-07-25 02:01:09 | INFO     | pipeline | Starting pipeline: topic='hi', type='blog', tone='professional', length=500
+2026-07-25 02:01:09 | INFO     | pipeline | Step 1: Generating outline...
+2026-07-25 02:16:47 | INFO     | cost_tracker | Cost tracker initialized ($0.000030/token)
+2026-07-25 02:16:47 | INFO     | pipeline | ContentPipeline initialized
+2026-07-25 02:17:00 | INFO     | pipeline | Starting pipeline: topic='hi', type='blog', tone='professional', length=500
+2026-07-25 02:17:00 | INFO     | pipeline | Step 1: Generating outline...
+2026-07-25 02:25:58 | INFO     | cost_tracker | Cost tracker initialized ($0.000030/token)
+2026-07-25 02:25:58 | INFO     | pipeline | ContentPipeline initialized
+2026-07-25 02:26:08 | INFO     | pipeline | Starting pipeline: topic='hi', type='blog', tone='professional', length=500
+2026-07-25 02:26:08 | INFO     | pipeline | Step 1: Generating outline...
+2026-07-25 02:27:32 | INFO     | cost_tracker | Cost tracker initialized ($0.000030/token)
+2026-07-25 02:27:32 | INFO     | pipeline | ContentPipeline initialized
+2026-07-25 02:28:39 | INFO     | pipeline | Starting pipeline: topic='the future of ai', type='blog', tone='professional', length=500
+2026-07-25 02:28:39 | INFO     | pipeline | Step 1: Generating outline...
+2026-07-25 02:28:50 | INFO     | cost_tracker | Cost tracker initialized ($0.000030/token)
+2026-07-25 02:28:50 | INFO     | pipeline | ContentPipeline initialized
+2026-07-25 02:30:30 | INFO     | cost_tracker | Cost tracker initialized ($0.000030/token)
+2026-07-25 02:30:30 | INFO     | pipeline | ContentPipeline initialized
+2026-07-25 02:30:45 | INFO     | cost_tracker | Cost tracker initialized ($0.000030/token)
+2026-07-25 02:30:45 | INFO     | pipeline | ContentPipeline initialized
+2026-07-25 02:31:56 | INFO     | cost_tracker | Cost tracker initialized ($0.000030/token)
+2026-07-25 02:31:56 | INFO     | pipeline | ContentPipeline initialized
+2026-07-25 02:32:22 | INFO     | cost_tracker | Cost tracker initialized ($0.000030/token)
+2026-07-25 02:32:22 | INFO     | pipeline | ContentPipeline initialized
+2026-07-25 02:43:04 | INFO     | cost_tracker | Cost tracker initialized ($0.000030/token)
+2026-07-25 02:43:04 | INFO     | pipeline | ContentPipeline initialized
+2026-07-25 02:44:21 | INFO     | cost_tracker | Cost tracker initialized ($0.000030/token)
+2026-07-25 02:44:21 | INFO     | pipeline | ContentPipeline initialized
+2026-07-25 02:44:46 | INFO     | cost_tracker | Cost tracker initialized ($0.000030/token)
+2026-07-25 02:44:46 | INFO     | pipeline | ContentPipeline initialized
+2026-07-25 02:54:23 | INFO     | cost_tracker | Cost tracker initialized ($0.000030/token)
+2026-07-25 02:54:23 | INFO     | pipeline | ContentPipeline initialized
+2026-07-25 02:54:36 | INFO     | pipeline | Starting pipeline: topic='THE future of AI', type='blog', tone='professional', length=500
+2026-07-25 02:54:36 | INFO     | pipeline | Step 1: Generating outline...
+2026-07-26 23:51:46 | INFO     | evaluator | Overall quality score: 0.69
+2026-07-26 23:51:46 | INFO     | evaluator | Overall quality score: 0.68
+2026-07-26 23:51:46 | INFO     | evaluator | Overall quality score: 0.58
+2026-07-26 23:51:46 | INFO     | evaluator | Overall quality score: 0.51
+2026-07-26 23:51:46 | INFO     | evaluator | Overall quality score: 0.51
+2026-07-26 23:51:46 | INFO     | evaluator | Overall quality score: 0.00
+2026-07-26 23:51:46 | INFO     | evaluator | Overall quality score: 0.89
+2026-07-26 23:51:46 | INFO     | evaluator | Overall quality score: 0.51
+2026-07-26 23:51:46 | INFO     | evaluator | Overall quality score: 0.51
+2026-07-26 23:51:46 | INFO     | evaluator | Overall quality score: 0.33
+2026-07-27 00:01:04 | WARNING  | utils.helper | Attempt 1/3 failed: temporary failure. Retrying in 0s...
+2026-07-27 00:01:04 | INFO     | evaluator | Overall quality score: 0.69
+2026-07-27 00:01:04 | INFO     | evaluator | Overall quality score: 0.68
+2026-07-27 00:01:04 | INFO     | evaluator | Overall quality score: 0.58
+2026-07-27 00:01:04 | INFO     | evaluator | Overall quality score: 0.51
+2026-07-27 00:01:04 | INFO     | evaluator | Overall quality score: 0.51
+2026-07-27 00:01:04 | INFO     | evaluator | Overall quality score: 0.00
+2026-07-27 00:01:04 | INFO     | evaluator | Overall quality score: 0.89
+2026-07-27 00:01:04 | INFO     | evaluator | Overall quality score: 0.51
+2026-07-27 00:01:04 | INFO     | evaluator | Overall quality score: 0.51
+2026-07-27 00:01:04 | INFO     | evaluator | Overall quality score: 0.33

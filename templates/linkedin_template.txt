@@ -1,0 +1,16 @@
+{headline}
+
+{opening_statement}
+
+{body_content}
+
+• {point_1}
+• {point_2}
+• {point_3}
+
+{closing_statement}
+
+{call_to_action}
+
+{hashtags}
+
